@@ -1,7 +1,5 @@
 #include <netinet/in.h>
-#include <string.h>
 #include <stdio.h>
-#include <string.h>
 #include <sys/types.h>
 #include <sys/socket.h>
 #include <netdb.h>
@@ -18,14 +16,13 @@ int main(int argc, char **argv) {
 	struct addrinfo hints;
 	struct addrinfo *serverinfo, *p; 
 	int status;
-	// err handlke here
 	
 	if (argc != 2) {
 		printf("Usage:\n\t./host-to-ip <hostname>\nExample:\n\t./host-to-ip google.com\n");
 		return 1;
 	}
 	
-	hints.ai_family = AF_UNSPEC; // ipv4 or ipv6 we really dgaf
+	hints.ai_family = AF_UNSPEC; // use either ipv4 or ipv6
 	hints.ai_socktype = SOCK_STREAM; // tcp 
 
 	if ((status = getaddrinfo(argv[1],NULL,&(hints),&serverinfo)) != 0) {
